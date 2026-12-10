@@ -1,6 +1,6 @@
 # Predictive maintenance on turbofan engines
 
-Predicting how many cycles a jet engine has left before failure (remaining useful life, RUL) from its sensor readings, on NASA's C-MAPSS run-to-failure data. Work in progress.
+Predicting how many cycles a jet engine has left before failure (remaining useful life, RUL) from its sensor readings, on NASA's C-MAPSS run-to-failure data. Stage 1 (ML core) is done; stage 2 (agent) is in progress.
 
 ## Plan
 
@@ -24,6 +24,23 @@ One prediction per test engine at its last recorded cycle, against NASA's true r
 
 ![LightGBM with rolling features stays close to the true remaining life, especially for engines near failure](docs/figures/test_predictions.png)
 
+### Compared with published results
+
+FD001 rows from Table 7 of the survey by [Serradilla, Zugasti and Zurutuza (arXiv:2010.03207)](https://arxiv.org/abs/2010.03207), which collects results from 2014 to 2019. R<sub>max</sub> is the cap on the RUL target each paper used; a different cap changes RMSE, so the comparison is approximate.
+
+| Method (paper, year) | R<sub>max</sub> | FD001 RMSE | FD001 score |
+|---|---|---|---|
+| CNN + FFNN (Li et al., 2018) | 125 | 12.6 | 273 |
+| RBM + LSTM (Ellefsen et al., 2019) | 115-135 | 12.6 | 231 |
+| RULCLIPPER (Ramasso, 2014) | 135 | 13.3 | 216 |
+| LSTM + attention (Da Costa et al., 2019) | 125 | 14.0 | 320 |
+| **LightGBM + rolling features (this repo)** | **125** | **14.2** | **349** |
+| MODBNE (Zhang et al., 2017) | 130 | 15.0 | 334 |
+| LSTM + FFNN (Zheng et al., 2017) | 130 | 16.1 | 338 |
+| Deep CNN (Babu et al., 2016) | 130 | 18.4 | 1,287 |
+
+A gradient-boosted model on hand-made features lands among the deep-learning results of those years, about 1.6 cycles behind the best. Later papers report lower RMSE on FD001; the target here is an honest, explainable model to build an agent on, not a new record.
+
 ### Why validation must be split by engine
 
 Each engine contributes about 200 consecutive, nearly identical rows. Shuffling rows into folds puts cycle 50 of an engine in training and cycle 51 in validation, so the model can recognise the engine instead of learning wear.
@@ -35,6 +52,18 @@ Each engine contributes about 200 consecutive, nearly identical rows. Shuffling 
 | Official test set (engines never seen) | 14.22 |
 
 Shuffled validation looks 37% better than reality. Grouped validation predicts the test score within 0.3 cycles.
+
+### What drives each prediction (SHAP)
+
+`pdm/explain.py` splits every prediction into a contribution per sensor (its current value, rolling mean and slope summed), with SHAP. `explain_sensor_anomaly()` returns, for one engine, the predicted RUL, the sensors pulling it down most, how far each has drifted from its healthy range and its recent trend. This is the tool the agent (stage 2) calls, so it reports the model's evidence instead of guessing.
+
+![T50 and engine age matter most to the model, then Ps30 and BPR](docs/figures/shap_sensors.png)
+
+- **T50** (LPT outlet temperature) matters most, then **engine age** (cycles run), **Ps30** and **BPR**.
+- **phi correlates strongly with wear but gets little credit.** phi is fuel flow divided by Ps30, so once the model uses Ps30, phi adds little. Correlation and importance are different questions.
+- **SHAP explains the model, not the engine.** "T50 lowers the predicted RUL by 22 cycles" means the model relies on T50's drift, not that T50 caused the fault. Every explanation carries this caveat, and the agent must keep it.
+
+Example, test engine 34 after 203 cycles: predicted RUL 4.0 cycles; T50 is 4.1 healthy standard deviations above normal and lowers the prediction by 22.6 cycles, Ps30 by 13.0, BPR by 8.4.
 
 ## Data: what the sensors show (FD001)
 
@@ -59,6 +88,8 @@ python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 ./scripts/download_data.sh      # NASA C-MAPSS, about 12 MB, checksum verified
 python -m pdm.explore           # sensor table and figures
 python -m pdm.train             # baselines vs LightGBM, leakage check (about 1 min)
+python -m pdm.model             # train and save the final model to models/
+python -m pdm.explain           # SHAP sensor importance figure
 pytest -q                       # tests use small synthetic data, no download needed
 ```
 

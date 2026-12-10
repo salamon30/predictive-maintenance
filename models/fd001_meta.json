@@ -1,0 +1,134 @@
+{
+  "features": [
+    "cycle",
+    "T24",
+    "T30",
+    "T50",
+    "P30",
+    "Nf",
+    "Nc",
+    "Ps30",
+    "phi",
+    "NRf",
+    "NRc",
+    "BPR",
+    "htBleed",
+    "W31",
+    "W32",
+    "T24_mean5",
+    "T30_mean5",
+    "T50_mean5",
+    "P30_mean5",
+    "Nf_mean5",
+    "Nc_mean5",
+    "Ps30_mean5",
+    "phi_mean5",
+    "NRf_mean5",
+    "NRc_mean5",
+    "BPR_mean5",
+    "htBleed_mean5",
+    "W31_mean5",
+    "W32_mean5",
+    "T24_slope5",
+    "T30_slope5",
+    "T50_slope5",
+    "P30_slope5",
+    "Nf_slope5",
+    "Nc_slope5",
+    "Ps30_slope5",
+    "phi_slope5",
+    "NRf_slope5",
+    "NRc_slope5",
+    "BPR_slope5",
+    "htBleed_slope5",
+    "W31_slope5",
+    "W32_slope5",
+    "T24_mean20",
+    "T30_mean20",
+    "T50_mean20",
+    "P30_mean20",
+    "Nf_mean20",
+    "Nc_mean20",
+    "Ps30_mean20",
+    "phi_mean20",
+    "NRf_mean20",
+    "NRc_mean20",
+    "BPR_mean20",
+    "htBleed_mean20",
+    "W31_mean20",
+    "W32_mean20",
+    "T24_slope20",
+    "T30_slope20",
+    "T50_slope20",
+    "P30_slope20",
+    "Nf_slope20",
+    "Nc_slope20",
+    "Ps30_slope20",
+    "phi_slope20",
+    "NRf_slope20",
+    "NRc_slope20",
+    "BPR_slope20",
+    "htBleed_slope20",
+    "W31_slope20",
+    "W32_slope20"
+  ],
+  "healthy": {
+    "T24": {
+      "mean": 642.3832166666666,
+      "std": 0.3796103981808508
+    },
+    "T30": {
+      "mean": 1586.8984766666665,
+      "std": 4.649014478861492
+    },
+    "T50": {
+      "mean": 1402.831016666667,
+      "std": 5.931749720892307
+    },
+    "P30": {
+      "mean": 553.9476666666667,
+      "std": 0.6238365808303351
+    },
+    "Nf": {
+      "mean": 2388.059223333333,
+      "std": 0.05505851979869384
+    },
+    "Nc": {
+      "mean": 9056.062076666665,
+      "std": 8.40395249034299
+    },
+    "Ps30": {
+      "mean": 47.356076666666674,
+      "std": 0.1768933893977568
+    },
+    "phi": {
+      "mean": 521.9048533333333,
+      "std": 0.5068531133524392
+    },
+    "NRf": {
+      "mean": 2388.05674,
+      "std": 0.05504042953104083
+    },
+    "NRc": {
+      "mean": 8137.384073333333,
+      "std": 7.956601077607928
+    },
+    "BPR": {
+      "mean": 8.418381833333335,
+      "std": 0.02643530571858463
+    },
+    "htBleed": {
+      "mean": 392.27,
+      "std": 1.142600183088029
+    },
+    "W31": {
+      "mean": 38.93225,
+      "std": 0.1296134151202196
+    },
+    "W32": {
+      "mean": 23.359172099999995,
+      "std": 0.0787265479240602
+    }
+  },
+  "rul_cap": 125
+}
