@@ -1,0 +1,59 @@
+{
+  "subset": "FD001",
+  "rul_cap": 125,
+  "lgbm_params": {
+    "n_estimators": 600,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "random_state": 0,
+    "verbose": -1
+  },
+  "models": [
+    {
+      "model": "mean",
+      "description": "Predict the average remaining life",
+      "n_features": 14,
+      "cv_rmse_grouped": 41.67,
+      "test_rmse": 41.94,
+      "test_rmse_uncapped": 43.07,
+      "test_nasa_score": 33354.5
+    },
+    {
+      "model": "linear_raw",
+      "description": "Linear regression, current sensor readings",
+      "n_features": 14,
+      "cv_rmse_grouped": 21.7,
+      "test_rmse": 20.82,
+      "test_rmse_uncapped": 21.9,
+      "test_nasa_score": 1251.3
+    },
+    {
+      "model": "lgbm_raw",
+      "description": "LightGBM, current sensor readings",
+      "n_features": 14,
+      "cv_rmse_grouped": 18.8,
+      "test_rmse": 17.18,
+      "test_rmse_uncapped": 18.11,
+      "test_nasa_score": 809.8
+    },
+    {
+      "model": "lgbm_rolling",
+      "description": "LightGBM, + rolling mean and slope per sensor",
+      "n_features": 71,
+      "cv_rmse_grouped": 13.9,
+      "test_rmse": 14.22,
+      "test_rmse_uncapped": 15.47,
+      "test_nasa_score": 349.3
+    }
+  ],
+  "leakage_check": {
+    "model": "lgbm_rolling",
+    "cv_rmse_shuffled_rows": 8.81,
+    "cv_rmse_grouped_by_engine": 13.9,
+    "test_rmse": 14.22
+  }
+}
