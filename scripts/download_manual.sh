@@ -14,5 +14,7 @@ if [ ! -f "$PDF" ]; then
   curl -fsSL --retry 3 --max-time 600 -A "Mozilla/5.0" -o "$PDF" \
     https://www.faa.gov/sites/faa.gov/files/12_amtp_ch10_0.pdf
 fi
-echo "$SHA  $PDF" | shasum -a 256 -c -
+# sha256sum on Linux, shasum on macOS
+if command -v sha256sum >/dev/null; then SUM="sha256sum"; else SUM="shasum -a 256"; fi
+echo "$SHA  $PDF" | $SUM -c -
 python -m pdm.manual --extract "$PDF"
