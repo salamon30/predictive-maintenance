@@ -45,7 +45,7 @@ MANUAL = Manual([
                               "Dirty compressor blades reduce efficiency and raise exhaust gas temperature."},
     {"page": "10-50", "text": "Turbine Blade Inspection\nInspect turbine blades for cracks, burning and "
                               "erosion. High exhaust gas temperature can damage turbine blades."},
-])
+], dense=False)  # keyword search only: no model download in tests
 
 
 @pytest.fixture
@@ -127,6 +127,7 @@ def test_priority_rule(rul, prio):
 
 
 def test_manual_search_finds_the_right_page():
+    assert MANUAL.mode == "tfidf"
     assert MANUAL.search("compressor blade dirt")[0].page == "10-45"
     assert MANUAL.search("turbine blade cracks")[0].page == "10-50"
     assert MANUAL.search("zzzz unrelated") == []

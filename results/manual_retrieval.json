@@ -1,0 +1,950 @@
+{
+ "tfidf": {
+  "summary": {
+   "keyword": {
+    "n": 14,
+    "hit@1": 0.86,
+    "hit@3": 1.0,
+    "mrr@10": 0.93
+   },
+   "paraphrase": {
+    "n": 6,
+    "hit@1": 0.33,
+    "hit@3": 0.5,
+    "mrr@10": 0.47
+   },
+   "all": {
+    "n": 20,
+    "hit@1": 0.7,
+    "hit@3": 0.85,
+    "mrr@10": 0.79
+   }
+  },
+  "questions": [
+   {
+    "id": "m01",
+    "type": "keyword",
+    "question": "What causes damage to compressor blades?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-45",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m02",
+    "type": "keyword",
+    "question": "How should dirty compressor blades be cleaned?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-45",
+     "10-45"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "m03",
+    "type": "keyword",
+    "question": "When can a damaged compressor blade be blended instead of replaced?",
+    "pages": [
+     "10-46",
+     "10-47"
+    ],
+    "retrieved": [
+     "10-46",
+     "10-45",
+     "10-45"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m04",
+    "type": "keyword",
+    "question": "What should be checked when inspecting combustion chambers?",
+    "pages": [
+     "10-47",
+     "10-49"
+    ],
+    "retrieved": [
+     "10-47",
+     "10-49",
+     "10-49"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m05",
+    "type": "keyword",
+    "question": "How are turbine blades inspected for cracks?",
+    "pages": [
+     "10-50",
+     "10-51"
+    ],
+    "retrieved": [
+     "10-51",
+     "10-50",
+     "10-52"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m06",
+    "type": "keyword",
+    "question": "How is a turbine disc inspected?",
+    "pages": [
+     "10-50"
+    ],
+    "retrieved": [
+     "10-51",
+     "10-50",
+     "10-52"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "m07",
+    "type": "keyword",
+    "question": "What does the engine pressure ratio indicator show?",
+    "pages": [
+     "10-54",
+     "10-55"
+    ],
+    "retrieved": [
+     "10-54",
+     "10-57",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m08",
+    "type": "keyword",
+    "question": "What does the exhaust gas temperature indicator measure?",
+    "pages": [
+     "10-55"
+    ],
+    "retrieved": [
+     "10-55",
+     "10-57",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m09",
+    "type": "keyword",
+    "question": "Engine has high exhaust gas temperature: probable causes and suggested actions",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-60",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m10",
+    "type": "keyword",
+    "question": "Engine vibrates at high rpm, what should be checked?",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-60",
+     "10-58"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m11",
+    "type": "keyword",
+    "question": "Engine rpm hangs up during starting",
+    "pages": [
+     "10-61"
+    ],
+    "retrieved": [
+     "10-61",
+     "10-61",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m12",
+    "type": "keyword",
+    "question": "How is the takeoff thrust of a turbofan engine checked?",
+    "pages": [
+     "10-57",
+     "10-58"
+    ],
+    "retrieved": [
+     "10-57",
+     "10-57",
+     "10-54"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m13",
+    "type": "keyword",
+    "question": "What to do when one or more thermocouples in the parallel harness are inoperative?",
+    "pages": [
+     "10-64"
+    ],
+    "retrieved": [
+     "10-64",
+     "10-61",
+     "10-64"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m14",
+    "type": "keyword",
+    "question": "What can a turbine engine analyzer be used for?",
+    "pages": [
+     "10-59",
+     "10-61"
+    ],
+    "retrieved": [
+     "10-59",
+     "10-59",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p01",
+    "type": "paraphrase",
+    "question": "The engine is running hotter than normal at the back end. What could be wrong?",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-59",
+     "10-51",
+     "10-54"
+    ],
+    "rank": 7
+   },
+   {
+    "id": "p02",
+    "type": "paraphrase",
+    "question": "The fan and front stages are covered in grime. How do I get them clean?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-46",
+     "10-57"
+    ],
+    "rank": 5
+   },
+   {
+    "id": "p03",
+    "type": "paraphrase",
+    "question": "Hot section parts look burnt and warped. What should I look for?",
+    "pages": [
+     "10-47",
+     "10-49",
+     "10-50",
+     "10-53"
+    ],
+    "retrieved": [
+     "10-47",
+     "10-54",
+     "10-47"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p04",
+    "type": "paraphrase",
+    "question": "The temperature gauge in the cockpit seems to read wrong. How do I find the fault in the wiring?",
+    "pages": [
+     "10-64",
+     "10-65"
+    ],
+    "retrieved": [
+     "10-44",
+     "10-59",
+     "10-59"
+    ],
+    "rank": 6
+   },
+   {
+    "id": "p05",
+    "type": "paraphrase",
+    "question": "The engine shakes badly across the whole speed range.",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-65",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p06",
+    "type": "paraphrase",
+    "question": "Small nicks on the edges of the rotor airfoils: are they acceptable?",
+    "pages": [
+     "10-46",
+     "10-47",
+     "10-51"
+    ],
+    "retrieved": [
+     "10-52",
+     "10-52",
+     "10-51"
+    ],
+    "rank": 3
+   }
+  ]
+ },
+ "dense": {
+  "summary": {
+   "keyword": {
+    "n": 14,
+    "hit@1": 0.86,
+    "hit@3": 1.0,
+    "mrr@10": 0.93
+   },
+   "paraphrase": {
+    "n": 6,
+    "hit@1": 0.83,
+    "hit@3": 0.83,
+    "mrr@10": 0.88
+   },
+   "all": {
+    "n": 20,
+    "hit@1": 0.85,
+    "hit@3": 0.95,
+    "mrr@10": 0.91
+   }
+  },
+  "questions": [
+   {
+    "id": "m01",
+    "type": "keyword",
+    "question": "What causes damage to compressor blades?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-45",
+     "10-45"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m02",
+    "type": "keyword",
+    "question": "How should dirty compressor blades be cleaned?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-45",
+     "10-45"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m03",
+    "type": "keyword",
+    "question": "When can a damaged compressor blade be blended instead of replaced?",
+    "pages": [
+     "10-46",
+     "10-47"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-47",
+     "10-47"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "m04",
+    "type": "keyword",
+    "question": "What should be checked when inspecting combustion chambers?",
+    "pages": [
+     "10-47",
+     "10-49"
+    ],
+    "retrieved": [
+     "10-47",
+     "10-49",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m05",
+    "type": "keyword",
+    "question": "How are turbine blades inspected for cracks?",
+    "pages": [
+     "10-50",
+     "10-51"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-50",
+     "10-52"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m06",
+    "type": "keyword",
+    "question": "How is a turbine disc inspected?",
+    "pages": [
+     "10-50"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-50",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m07",
+    "type": "keyword",
+    "question": "What does the engine pressure ratio indicator show?",
+    "pages": [
+     "10-54",
+     "10-55"
+    ],
+    "retrieved": [
+     "10-55",
+     "10-60",
+     "10-54"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m08",
+    "type": "keyword",
+    "question": "What does the exhaust gas temperature indicator measure?",
+    "pages": [
+     "10-55"
+    ],
+    "retrieved": [
+     "10-55",
+     "10-55",
+     "10-63"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m09",
+    "type": "keyword",
+    "question": "Engine has high exhaust gas temperature: probable causes and suggested actions",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-61",
+     "10-60",
+     "10-60"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "m10",
+    "type": "keyword",
+    "question": "Engine vibrates at high rpm, what should be checked?",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-62",
+     "10-62"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m11",
+    "type": "keyword",
+    "question": "Engine rpm hangs up during starting",
+    "pages": [
+     "10-61"
+    ],
+    "retrieved": [
+     "10-61",
+     "10-62",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m12",
+    "type": "keyword",
+    "question": "How is the takeoff thrust of a turbofan engine checked?",
+    "pages": [
+     "10-57",
+     "10-58"
+    ],
+    "retrieved": [
+     "10-57",
+     "10-59",
+     "10-57"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m13",
+    "type": "keyword",
+    "question": "What to do when one or more thermocouples in the parallel harness are inoperative?",
+    "pages": [
+     "10-64"
+    ],
+    "retrieved": [
+     "10-64",
+     "10-64",
+     "10-63"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m14",
+    "type": "keyword",
+    "question": "What can a turbine engine analyzer be used for?",
+    "pages": [
+     "10-59",
+     "10-61"
+    ],
+    "retrieved": [
+     "10-59",
+     "10-59",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p01",
+    "type": "paraphrase",
+    "question": "The engine is running hotter than normal at the back end. What could be wrong?",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-61",
+     "10-62"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p02",
+    "type": "paraphrase",
+    "question": "The fan and front stages are covered in grime. How do I get them clean?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-47",
+     "10-47"
+    ],
+    "rank": 4
+   },
+   {
+    "id": "p03",
+    "type": "paraphrase",
+    "question": "Hot section parts look burnt and warped. What should I look for?",
+    "pages": [
+     "10-47",
+     "10-49",
+     "10-50",
+     "10-53"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-47",
+     "10-54"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p04",
+    "type": "paraphrase",
+    "question": "The temperature gauge in the cockpit seems to read wrong. How do I find the fault in the wiring?",
+    "pages": [
+     "10-64",
+     "10-65"
+    ],
+    "retrieved": [
+     "10-65",
+     "10-64",
+     "10-64"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p05",
+    "type": "paraphrase",
+    "question": "The engine shakes badly across the whole speed range.",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-60",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p06",
+    "type": "paraphrase",
+    "question": "Small nicks on the edges of the rotor airfoils: are they acceptable?",
+    "pages": [
+     "10-46",
+     "10-47",
+     "10-51"
+    ],
+    "retrieved": [
+     "10-51",
+     "10-51",
+     "10-45"
+    ],
+    "rank": 1
+   }
+  ]
+ },
+ "hybrid": {
+  "summary": {
+   "keyword": {
+    "n": 14,
+    "hit@1": 0.93,
+    "hit@3": 1.0,
+    "mrr@10": 0.96
+   },
+   "paraphrase": {
+    "n": 6,
+    "hit@1": 0.5,
+    "hit@3": 1.0,
+    "mrr@10": 0.72
+   },
+   "all": {
+    "n": 20,
+    "hit@1": 0.8,
+    "hit@3": 1.0,
+    "mrr@10": 0.89
+   }
+  },
+  "questions": [
+   {
+    "id": "m01",
+    "type": "keyword",
+    "question": "What causes damage to compressor blades?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-45",
+     "10-45"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m02",
+    "type": "keyword",
+    "question": "How should dirty compressor blades be cleaned?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-45",
+     "10-45"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m03",
+    "type": "keyword",
+    "question": "When can a damaged compressor blade be blended instead of replaced?",
+    "pages": [
+     "10-46",
+     "10-47"
+    ],
+    "retrieved": [
+     "10-45",
+     "10-46",
+     "10-45"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "m04",
+    "type": "keyword",
+    "question": "What should be checked when inspecting combustion chambers?",
+    "pages": [
+     "10-47",
+     "10-49"
+    ],
+    "retrieved": [
+     "10-47",
+     "10-49",
+     "10-57"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m05",
+    "type": "keyword",
+    "question": "How are turbine blades inspected for cracks?",
+    "pages": [
+     "10-50",
+     "10-51"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-51",
+     "10-52"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m06",
+    "type": "keyword",
+    "question": "How is a turbine disc inspected?",
+    "pages": [
+     "10-50"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-50",
+     "10-51"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m07",
+    "type": "keyword",
+    "question": "What does the engine pressure ratio indicator show?",
+    "pages": [
+     "10-54",
+     "10-55"
+    ],
+    "retrieved": [
+     "10-54",
+     "10-60",
+     "10-57"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m08",
+    "type": "keyword",
+    "question": "What does the exhaust gas temperature indicator measure?",
+    "pages": [
+     "10-55"
+    ],
+    "retrieved": [
+     "10-55",
+     "10-55",
+     "10-57"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m09",
+    "type": "keyword",
+    "question": "Engine has high exhaust gas temperature: probable causes and suggested actions",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-60",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m10",
+    "type": "keyword",
+    "question": "Engine vibrates at high rpm, what should be checked?",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-60",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m11",
+    "type": "keyword",
+    "question": "Engine rpm hangs up during starting",
+    "pages": [
+     "10-61"
+    ],
+    "retrieved": [
+     "10-61",
+     "10-60",
+     "10-60"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m12",
+    "type": "keyword",
+    "question": "How is the takeoff thrust of a turbofan engine checked?",
+    "pages": [
+     "10-57",
+     "10-58"
+    ],
+    "retrieved": [
+     "10-57",
+     "10-57",
+     "10-57"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m13",
+    "type": "keyword",
+    "question": "What to do when one or more thermocouples in the parallel harness are inoperative?",
+    "pages": [
+     "10-64"
+    ],
+    "retrieved": [
+     "10-64",
+     "10-64",
+     "10-63"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "m14",
+    "type": "keyword",
+    "question": "What can a turbine engine analyzer be used for?",
+    "pages": [
+     "10-59",
+     "10-61"
+    ],
+    "retrieved": [
+     "10-59",
+     "10-59",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p01",
+    "type": "paraphrase",
+    "question": "The engine is running hotter than normal at the back end. What could be wrong?",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-54",
+     "10-60",
+     "10-59"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "p02",
+    "type": "paraphrase",
+    "question": "The fan and front stages are covered in grime. How do I get them clean?",
+    "pages": [
+     "10-45"
+    ],
+    "retrieved": [
+     "10-50",
+     "10-47",
+     "10-45"
+    ],
+    "rank": 3
+   },
+   {
+    "id": "p03",
+    "type": "paraphrase",
+    "question": "Hot section parts look burnt and warped. What should I look for?",
+    "pages": [
+     "10-47",
+     "10-49",
+     "10-50",
+     "10-53"
+    ],
+    "retrieved": [
+     "10-54",
+     "10-47",
+     "10-47"
+    ],
+    "rank": 2
+   },
+   {
+    "id": "p04",
+    "type": "paraphrase",
+    "question": "The temperature gauge in the cockpit seems to read wrong. How do I find the fault in the wiring?",
+    "pages": [
+     "10-64",
+     "10-65"
+    ],
+    "retrieved": [
+     "10-65",
+     "10-44",
+     "10-61"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p05",
+    "type": "paraphrase",
+    "question": "The engine shakes badly across the whole speed range.",
+    "pages": [
+     "10-60"
+    ],
+    "retrieved": [
+     "10-60",
+     "10-60",
+     "10-62"
+    ],
+    "rank": 1
+   },
+   {
+    "id": "p06",
+    "type": "paraphrase",
+    "question": "Small nicks on the edges of the rotor airfoils: are they acceptable?",
+    "pages": [
+     "10-46",
+     "10-47",
+     "10-51"
+    ],
+    "retrieved": [
+     "10-51",
+     "10-52",
+     "10-52"
+    ],
+    "rank": 1
+   }
+  ]
+ }
+}

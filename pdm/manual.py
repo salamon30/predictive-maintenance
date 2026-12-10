@@ -5,10 +5,12 @@ Maintenance Technician Handbook - Powerplant (FAA-H-8083-32B), pages 10-44
 to 10-65: compressor, combustion and turbine inspection, engine instruments
 (EGT) and the troubleshooting table (Figure 10-75). A U.S. Government work.
 
-Search is TF-IDF over overlapping chunks, not embeddings. With 22 pages of
-technical text, keyword matching on terms like "compressor", "EGT" or "blade"
-is enough, needs no model download, and is deterministic. The retrieval
-check in eval/ measures whether that holds.
+Search is hybrid: TF-IDF (exact terms such as "EGT" or "blade") and dense
+embeddings (bge-small via fastembed/ONNX, for questions in other words),
+merged by reciprocal rank fusion. TF-IDF alone was tried first: perfect on
+questions that reuse the manual's terms, but only 3 of 6 paraphrased
+questions found the right page in the top 3 (eval/eval_retrieval.py).
+Without fastembed it falls back to TF-IDF.
 
   python -m pdm.manual "high exhaust gas temperature"
   python -m pdm.manual --extract data/raw/faa_amtp_ch10.pdf   # rebuild the text
@@ -21,6 +23,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
 
@@ -82,22 +85,59 @@ def chunk(pages: list[dict], size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHA
     return [x for x in passages if len(x.text) > 40]
 
 
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "  # bge's instruction for queries
+RRF_K = 60  # standard constant in reciprocal rank fusion
+
+
 class Manual:
-    def __init__(self, pages: list[dict]):
+    def __init__(self, pages: list[dict], dense: bool = True):
         self.passages = chunk(pages)
         self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, stop_words="english")
         self.matrix = self.vectorizer.fit_transform([p.text for p in self.passages])
+        self.encoder, self.embeddings = None, None
+        if dense:
+            try:
+                from fastembed import TextEmbedding
 
-    def search(self, query: str, k: int = 3) -> list[Passage]:
-        scores = linear_kernel(self.vectorizer.transform([query]), self.matrix).ravel()
-        best = scores.argsort()[::-1][:k]
-        return [Passage(self.passages[i].page, self.passages[i].text, round(float(scores[i]), 3))
-                for i in best if scores[i] > 0]
+                self.encoder = TextEmbedding(EMBED_MODEL)
+                self.embeddings = np.array(list(self.encoder.embed([p.text for p in self.passages])))
+            except Exception:  # no fastembed or no model download: keyword search only
+                self.encoder = None
+
+    @property
+    def mode(self) -> str:
+        return "hybrid" if self.encoder is not None else "tfidf"
+
+    def _tfidf_scores(self, query: str) -> np.ndarray:
+        return linear_kernel(self.vectorizer.transform([query]), self.matrix).ravel()
+
+    def _dense_scores(self, query: str) -> np.ndarray:
+        q = np.array(list(self.encoder.embed([QUERY_PREFIX + query])))[0]
+        return self.embeddings @ q  # fastembed returns unit vectors: dot product = cosine
+
+    def search(self, query: str, k: int = 3, mode: str | None = None) -> list[Passage]:
+        mode = mode or self.mode
+        sparse = self._tfidf_scores(query)
+        if mode == "tfidf":
+            best = sparse.argsort()[::-1][:k]
+            return [Passage(self.passages[i].page, self.passages[i].text, round(float(sparse[i]), 3))
+                    for i in best if sparse[i] > 0]
+        dense = self._dense_scores(query)
+        if mode == "dense":
+            ranked = [(i, float(dense[i])) for i in dense.argsort()[::-1][:k]]
+        else:  # hybrid: each list votes 1 / (60 + rank)
+            fused = np.zeros(len(self.passages))
+            for scores in (sparse, dense):
+                for rank, i in enumerate(scores.argsort()[::-1]):
+                    fused[i] += 1.0 / (RRF_K + rank + 1)
+            ranked = [(i, float(fused[i])) for i in fused.argsort()[::-1][:k]]
+        return [Passage(self.passages[i].page, self.passages[i].text, round(score, 4)) for i, score in ranked]
 
 
 @lru_cache(maxsize=1)
-def load_manual(path: Path = MANUAL_JSON) -> Manual:
-    return Manual(json.loads(Path(path).read_text())["pages"])
+def load_manual(path: Path = MANUAL_JSON, dense: bool = True) -> Manual:
+    return Manual(json.loads(Path(path).read_text())["pages"], dense=dense)
 
 
 if __name__ == "__main__":

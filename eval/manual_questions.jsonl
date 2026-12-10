@@ -1,0 +1,20 @@
+{"id": "m01", "type": "keyword", "question": "What causes damage to compressor blades?", "pages": ["10-45"]}
+{"id": "m02", "type": "keyword", "question": "How should dirty compressor blades be cleaned?", "pages": ["10-45"]}
+{"id": "m03", "type": "keyword", "question": "When can a damaged compressor blade be blended instead of replaced?", "pages": ["10-46", "10-47"]}
+{"id": "m04", "type": "keyword", "question": "What should be checked when inspecting combustion chambers?", "pages": ["10-47", "10-49"]}
+{"id": "m05", "type": "keyword", "question": "How are turbine blades inspected for cracks?", "pages": ["10-50", "10-51"]}
+{"id": "m06", "type": "keyword", "question": "How is a turbine disc inspected?", "pages": ["10-50"]}
+{"id": "m07", "type": "keyword", "question": "What does the engine pressure ratio indicator show?", "pages": ["10-54", "10-55"]}
+{"id": "m08", "type": "keyword", "question": "What does the exhaust gas temperature indicator measure?", "pages": ["10-55"]}
+{"id": "m09", "type": "keyword", "question": "Engine has high exhaust gas temperature: probable causes and suggested actions", "pages": ["10-60"]}
+{"id": "m10", "type": "keyword", "question": "Engine vibrates at high rpm, what should be checked?", "pages": ["10-60"]}
+{"id": "m11", "type": "keyword", "question": "Engine rpm hangs up during starting", "pages": ["10-61"]}
+{"id": "m12", "type": "keyword", "question": "How is the takeoff thrust of a turbofan engine checked?", "pages": ["10-57", "10-58"]}
+{"id": "m13", "type": "keyword", "question": "What to do when one or more thermocouples in the parallel harness are inoperative?", "pages": ["10-64"]}
+{"id": "m14", "type": "keyword", "question": "What can a turbine engine analyzer be used for?", "pages": ["10-59", "10-61"]}
+{"id": "p01", "type": "paraphrase", "question": "The engine is running hotter than normal at the back end. What could be wrong?", "pages": ["10-60"]}
+{"id": "p02", "type": "paraphrase", "question": "The fan and front stages are covered in grime. How do I get them clean?", "pages": ["10-45"]}
+{"id": "p03", "type": "paraphrase", "question": "Hot section parts look burnt and warped. What should I look for?", "pages": ["10-47", "10-49", "10-50", "10-53"]}
+{"id": "p04", "type": "paraphrase", "question": "The temperature gauge in the cockpit seems to read wrong. How do I find the fault in the wiring?", "pages": ["10-64", "10-65"]}
+{"id": "p05", "type": "paraphrase", "question": "The engine shakes badly across the whole speed range.", "pages": ["10-60"]}
+{"id": "p06", "type": "paraphrase", "question": "Small nicks on the edges of the rotor airfoils: are they acceptable?", "pages": ["10-46", "10-47", "10-51"]}

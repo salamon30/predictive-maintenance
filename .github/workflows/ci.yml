@@ -18,5 +18,32 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Lint
         run: ruff check .
-      - name: Tests (small synthetic data, no download needed)
+      - name: Tests (synthetic data and a scripted fake LLM, no download or API key)
         run: pytest -q
+      - name: Manual retrieval check (committed manual text, no LLM)
+        run: python -m eval.eval_retrieval
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - name: Check docker-compose.yml
+        run: docker compose config --quiet
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: predictive-maintenance:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start the demo and wait for the health check
+        run: |
+          docker run -d --name app -p 8501:8501 predictive-maintenance:ci
+          for i in $(seq 1 45); do
+            if curl -fsS http://localhost:8501/_stcore/health; then echo; echo "Demo is up"; exit 0; fi
+            sleep 2
+          done
+          docker logs app
+          exit 1

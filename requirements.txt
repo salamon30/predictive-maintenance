@@ -7,3 +7,4 @@ shap
 langgraph
 langchain-openai
 streamlit
+fastembed

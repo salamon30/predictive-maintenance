@@ -1,0 +1,11 @@
+# `docker compose up --build`, then open http://localhost:8501
+services:
+  app:
+    build: .
+    image: predictive-maintenance
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env        # NVIDIA_API_KEY for the agent; the rest works without it
+        required: false
+    restart: unless-stopped
