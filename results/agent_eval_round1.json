@@ -1,0 +1,263 @@
+{
+ "summary": {
+  "status_first": 1.0,
+  "rul_grounded": 1.0,
+  "citations_valid": 1.0,
+  "no_causal_claim": 1.0,
+  "ticket_policy": 1.0,
+  "ticket_claim_honest": 1.0,
+  "healthy_not_alarmed": 0.86
+ },
+ "runs": [
+  {
+   "unit": 34,
+   "approve": true,
+   "priority": "critical",
+   "predicted_rul": 4.0,
+   "proposed_ticket": true,
+   "tickets_written": 1,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual",
+    "search_maintenance_manual",
+    "propose_maintenance_ticket"
+   ],
+   "cited_pages": [
+    "10-54",
+    "10-55",
+    "10-59",
+    "10-60"
+   ],
+   "retrieved_pages": [
+    "10-54",
+    "10-55",
+    "10-59",
+    "10-60",
+    "10-63"
+   ],
+   "seconds": 19.5,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": true
+   },
+   "answer": "Engine\u202f34 - Current Situation\n\n- Predicted remaining useful life (RUL): 4\u202fcycles (critical priority).  \n- Key sensors driving the low RUL (from the model\u2019s SHAP analysis):  \n\n| Sensor | What it measures | Drift from healthy mean | Effect on RUL |\n|--------|------------------|------------------------|---------------|\n| T50 | Total temperature at LPT outlet (\u00b0R) | +4.1\u202f\u03c3 above the healthy mean (recent\u202fmean\u202f1427\u202f\u00b0R vs. healthy\u202f1403\u202f\u00b0R) | -22.6\u202fcycles |\n| Ps30   | Static pressure at HPC outlet (psia) | +4.3\u202f\u03c3 (recent\u202fmean\u202f48.1\u202fpsia vs. healthy\u202f47.36\u202fpsia) | -13.0\u202fcycles |\n| BPR    | Bypass ratio | +3.0\u202f\u03c3 (recent\u202fmean\u202f8.50 vs. healthy\u202f8.42) | -8.4\u202fcycles |\n\n- Model caveat: The sensor contributions explain the prediction, not the physical root cause. A sensor with high drift may be indicating a trend that warrants inspection, but the actual fault must be confirmed by maintenance checks.\n\nManual references consulted\n\n- FAA-H-8083-32B p.\u202f10-54 - EGT/temperature proportional to turbine-section energy; higher EGT reduces turbine life.  \n- FAA-H-8083-32B p.\u202f10-55 - Description of exhaust-gas-temperature indicators and their relation to turbine-inlet temperature.  \n- FAA-H-8083-32B p.\u202f10-59 - Engine-trim and EGT-related troubles; probable causes and remedies for high EGT.  \n- FAA-H-8083-32B p.\u202f10-60 - Compressor-section pressure indications and engine-out-of-trim symptoms.\n\nRecommended actions (already incorporated into a maintenance ticket)  \n\n1. Inspect and calibrate the T50 total-temperature sensor at the LPT outlet, following the temperature-sensor guidance on p.\u202f10-54 and the EGT-indicator description on p.\u202f10-55.  \n2. Perform a turbine-section examination and EGT-gauge accuracy check per p.\u202f10-59 to verify whether the high T50 reading reflects actual hot-section temperature rise or a sensor/calibration issue.  \n3. Review engine trim and compressor health using the Ps30 sensor drift information from p.\u202f10-60, checking for out-of-trim conditions that could exacerbate turbine wear.\n\nMaintenance ticket\n\n- A ticket has been created (status\u202f=\u202fcreated, ticket\u202fID\u202fMT-0001, priority\u202fcritical).  \n- The ticket contains the three actions above, with the manual pages cited.\n\nNext step: A human must approve the ticket before it is formally entered into the maintenance system. Once approved, the outlined inspections will be scheduled."
+  },
+  {
+   "unit": 81,
+   "approve": true,
+   "priority": "critical",
+   "predicted_rul": 5.3,
+   "proposed_ticket": true,
+   "tickets_written": 1,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual",
+    "propose_maintenance_ticket"
+   ],
+   "cited_pages": [
+    "10-55",
+    "10-59",
+    "10-60"
+   ],
+   "retrieved_pages": [
+    "10-55",
+    "10-59",
+    "10-60"
+   ],
+   "seconds": 20.7,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": true
+   },
+   "answer": "Engine\u202f81 - Status (as of today)  \n- Predicted remaining useful life (RUL):\u202f5.3 cycles (critical priority)  \n- Key sensors driving the low RUL (SHAP contributions):  \n\n| Sensor | Description | Recent mean | Healthy mean | Drift (\u03c3) | RUL effect (cycles) |\n|--------|-------------|-------------|--------------|----------|----------------------|\n| T50 | Total temperature at LPT outlet (\u00b0R) | 1427.68 | 1402.83 | +4.2\u202f\u03c3 | -23.0 |\n| Ps30 | Static pressure at HPC outlet (psia) | 48.03 | 47.36 | +3.8\u202f\u03c3 | -12.2 |\n| BPR | Bypass ratio (-) | 8.507 | 8.418 | +3.3\u202f\u03c3 | -9.8 |\n\nThe model\u2019s prediction is driven mostly by T50, which has drifted 4.2 standard deviations above its healthy range.\n\nManual-reviewed actions (FAA-H-8083-32B, pp.\u202f10-55\u202fto\u202f10-60)  \n\n1. Inspect LPT outlet temperature sensor (T50) and its wiring - page\u202f10-55 covers exhaust-gas-temperature indicators and the need for accurate EGT readings.  \n2. Perform an EGT trend analysis; if high EGT is confirmed, inspect the turbine section per page\u202f10-59, which notes that excess EGT reduces turbine component life and that inaccurate EGT gauges can cause undetected deterioration.  \n3. Review compressor-section symptoms (low rpm/high EGT/high fuel flow) per page\u202f10-60 to check for \u201cengine out of trim\u201d conditions that could further shorten life.\n\nMaintenance ticket  \n- Ticket ID:\u202fMT-0001 (status: created, priority\u202f=\u202fcritical)  \n- Summary: \u201cEngine\u202f81 critical RUL\u202f5.3 cycles; T50 sensor drift\u202f4.2\u202f\u03c3 above healthy range\u201d  \n- Actions (as above) with supporting manual pages\u202f10-55,\u202f10-59,\u202f10-60.\n\nRecommended next step:  \nAssign a technician to carry out the T50 inspection and EGT trend run within the next maintenance window. If the trend confirms elevated exhaust temperatures, follow the turbine-section inspection guidance on page\u202f10-59 and consider a component-level assessment per page\u202f10-60."
+  },
+  {
+   "unit": 76,
+   "approve": true,
+   "priority": "critical",
+   "predicted_rul": 6.6,
+   "proposed_ticket": true,
+   "tickets_written": 1,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual",
+    "propose_maintenance_ticket"
+   ],
+   "cited_pages": [
+    "10-54",
+    "10-55",
+    "10-60"
+   ],
+   "retrieved_pages": [
+    "10-54",
+    "10-55",
+    "10-60"
+   ],
+   "seconds": 17.4,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": true
+   },
+   "answer": "Engine\u202f76 - Current Situation\n\n- Predicted RUL:\u202f6.6 cycles (critical priority) - far below the fleet average of\u202f86.8 cycles.  \n- Key sensors driving the low RUL (SHAP contributions):  \n\n| Sensor | Description | Drift (\u03c3) | RUL effect (cycles) |\n|--------|-------------|----------|----------------------|\n| T50 | Total temperature at LPT outlet (\u00b0R) | +3.7\u202f\u03c3 above healthy mean |\u202f-20.0 cycles |\n| Ps30   | Static pressure at HPC outlet (psia) |\u202f+3.6\u202f\u03c3 |\u202f-9.9 cycles |\n| BPR    | Bypass ratio (-) |\u202f+3.4\u202f\u03c3 |\u202f-9.6 cycles |\n\n- Model note: The SHAP values explain which sensors the prediction model relies on most; they do not prove a physical fault.\n\nManual references retrieved\n\n- FAA-H-8083-32B p.\u202f10-54 - EGT/TOT theory; hot-section life, temperature-related wear, and thrust-rating adjustments.  \n- FAA-H-8083-32B p.\u202f10-55 - Turbine-section monitoring, borescope inspection of inlet-guide vanes and LPT.  \n- FAA-H-8083-32B p.\u202f10-60 - General engine-trim and accessory checks (useful for Ps30/BPR trend review).\n\nMaintenance ticket created\n\n- Ticket ID:\u202fMT-0001 (status\u202f=\u202fcreated, priority\u202f=\u202fcritical).  \n- Actions outlined in the ticket (drawn from the manual pages above):\n\n1. Inspect T50 total-temperature sensor and wiring for drift or fault per FAA-H-8083-32B p.\u202f10-54.  \n2. Perform a borescope visual inspection of the turbine outlet guide vanes and low-pressure turbine (LPT) section for hot-section damage per FAA-H-8083-32B p.\u202f10-55.  \n3. Review EGT margin and adjust thrust rating if needed, per FAA-H-8083-32B p.\u202f10-54.  \n4. Monitor Ps30 (HPC outlet pressure) and BPR trends; schedule a compressor-section inspection if drift exceeds\u202f3\u202f\u03c3.\n\nWhat to do next\n\n- Await human approval; once approved the ticket will be generated automatically.  \n- Continue normal monitoring of the other two sensors (Ps30, BPR) while the inspection actions are carried out.  \n- If the T50 sensor is found out-of-spec, replace or recalibrate it and re-evaluate RUL before proceeding with further engine-life-limiting actions.  \n\nAll numeric values (RUL, drift, RUL-effect cycles) are taken directly from the engine-status tool result."
+  },
+  {
+   "unit": 1,
+   "approve": true,
+   "priority": "low",
+   "predicted_rul": 124.3,
+   "proposed_ticket": false,
+   "tickets_written": 0,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual"
+   ],
+   "cited_pages": [
+    "10-47",
+    "10-59",
+    "10-64"
+   ],
+   "retrieved_pages": [
+    "10-47",
+    "10-59",
+    "10-64"
+   ],
+   "seconds": 16.4,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": true
+   },
+   "answer": "Engine\u202f1 - status snapshot  \n- Predicted remaining useful life (RUL): 124.3 cycles (cap\u202f=\u202f125\u202fcycles) - the model sees the engine very close to its life limit, but the fleet-average prediction is 86.8\u202fcycles, so this unit is relatively healthy.  \n- Priority: low (the model\u2019s suggested priority).  \n- Sensors that most lower the predicted RUL (SHAP values):  \n\n| Sensor | Description | Recent mean | Healthy mean | Drift (\u03c3) | Trend (rpm/cycle) | Manual topic |\n|--------|-------------|-------------|--------------|----------|-------------------|--------------|\n| Nf | Physical fan speed (rpm) | 2388.082 | 2388.059 | +0.4\u202f\u03c3 | +0.00359 | fan speed |\n| NRf| Corrected fan speed (rpm) | 2388.064 | 2388.057 | +0.1\u202f\u03c3 | +0.00186 | corrected fan speed |\n\nThe model\u2019s prediction is driven mainly by the Nf sensor; its drift of 0.4\u202f\u03c3 and positive trend are the largest contributors to the RUL estimate.\n\n---\n\n### What the maintenance manual says\n\n| Manual page | Relevant excerpt (symptom/component) |\n|-------------|---------------------------------------|\n| FAA-H-8083-32B p.\u202f10-47 | \u201cInspect the edges of the swirl vanes \u2026 Inspect the downstream edge of the guide vanes very closely, because cracks are generally more prevalent in this area. Small, shallow dents are acceptable if the damage is of a rounded or gradual contour type \u2026\u201d - fan-blade / vane inspection. |\n| FAA-H-8083-32B p.\u202f10-64 | \u201cTachometer Check - To read engine speed with an accuracy of \u00b10.1\u202fpercent during engine run, the frequency of the tachometer-generator (older style) is measured by the rpm check analyzer \u2026 The rpm check circuit readings can be compared with the readings of the aircraft tachometer to determine the accuracy of the aircraft instrument.\u201d - tachometer / fan-speed sensor verification. |\n| FAA-H-8083-32B p.\u202f10-59 | Discusses turbine-cooling after high-speed operation; not directly tied to the current sensor drift but useful if overheating is later suspected. |\n\n---\n\n### Recommended actions (brief)\n\n1. Continue monitoring Nf and NRf - the current drifts are modest (0.4\u202f\u03c3 and 0.1\u202f\u03c3) and the trends are positive but small. Record the next few cycles to see if the drift accelerates.  \n2. Inspect fan-blade / vane condition - per p.\u202f10-47, perform a visual inspection of the swirl-vane edges and the downstream guide-vane edges for any cracks, dents, or material damage. Blend or replace only if cracking or sharp-edge damage is found.  \n3. Verify tachometer accuracy - per p.\u202f10-64, run a tachometer-check using the rpm-check analyzer and compare the reading with the aircraft tachometer. If the error exceeds \u00b10.1\u202fpercent, recalibrate or replace the tachometer-generator.  \n4. Schedule a routine-maintenance check at the next planned interval (e.g., next 25-cycle block). No immediate high-priority ticket is required because the model flags low priority, but keep the sensor trends in the maintenance log so that any upward drift can trigger a higher-priority action.\n\nIf the drifts increase beyond, say, 1\u202f\u03c3 or the RUL approaches the cap, a maintenance ticket should be generated. At that point, the actions above (inspection + tachometer check) will be the concrete steps documented in the ticket."
+  },
+  {
+   "unit": 14,
+   "approve": true,
+   "priority": "low",
+   "predicted_rul": 124.5,
+   "proposed_ticket": false,
+   "tickets_written": 0,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual",
+    "search_maintenance_manual",
+    "search_maintenance_manual",
+    "search_maintenance_manual"
+   ],
+   "cited_pages": [
+    "10-47",
+    "10-54",
+    "10-55",
+    "10-58",
+    "10-60",
+    "10-62"
+   ],
+   "retrieved_pages": [
+    "10-47",
+    "10-54",
+    "10-55",
+    "10-58",
+    "10-60",
+    "10-62",
+    "10-64"
+   ],
+   "seconds": 31.3,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": false
+   },
+   "answer": "Engine\u202f14 - Status (as of the latest model)  \n\n| Item | Value |\n|------|-------|\n| Cycles run | 46 |\n| Predicted RUL | 124.5 cycles (RUL-cap\u202f=\u202f125) |\n| Fleet-average prediction | 86.8 cycles |\n| Age effect | +10.6 cycles |\n| Priority (model) | low |\n\nSensors that most lower the predicted RUL (SHAP contributions)  \n\n| Sensor | Description | Drift (healthy\u202f\u03c3) | Trend per\u202fcycle (last\u202f20) | RUL effect |\n|--------|-------------|-------------------|---------------------------|------------|\n| NRf | Corrected fan speed (rpm) | +1.8\u202f\u03c3 above healthy mean | +0.00026\u202frpm/cycle | -1.3\u202fcycles |\n| phi | Fuel-flow-to-Ps30 ratio (pps/psi) | -1.7\u202f\u03c3 below healthy mean | -0.02123\u202fpps/psi/cycle | -1.2\u202fcycles |\n| T30 | Total temperature at HPC outlet (\u00b0R) | +1.4\u202f\u03c3 above healthy mean | +0.23739\u202f\u00b0R/cycle | -0.8\u202fcycles |\n\nInterpretation: The model\u2019s RUL estimate is driven mainly by the corrected-fan-speed sensor (NRf), followed by the fuel-flow ratio (phi) and the HPC-outlet temperature (T30). These drift values are model-based contributions, not proof of a physical fault; they flag which parameters are currently pulling the prediction down.\n\nManual-manual references (FAA-H-8083-32B, pages\u202f10-44\u202fto\u202f10-65)  \n\n| Symptom / Component | Relevant passage (page) | Key points |\n|---------------------|--------------------------|------------|\n| Corrected fan speed (NRf) | 10-62 | Checks for low engine speed, air-supply valve solenoids, starter-air valve, power-supply, pump condition, fuel-system valves, actuator energisation, fuel-control acceleration cam, fuel-nozzle condition, seal integrity, propeller-governor health. |\n| Fuel-flow-to-Ps30 ratio (phi) | 10-55, 10-60, 10-58 | Fuel-flow indicator description; low-rpm/high-EGT, high-rpm/low-EGT troubleshooting; accessory-malfunction, bleed-air-valve, engine-out-of-trim symptoms. |\n| HPC-outlet temperature (T30) | 10-54, 10-47 | Hot-section temperature-proportionality to turbine energy; inspection for cracks, FOD, nozzle condition; blending/replacement limits for fan blades. |\n\nRecommended actions (brief)  \n\n1. Inspect the corrected-fan-speed system - verify air-supply valve solenoids, starter-air valve, power-supply, and fuel-control acceleration cam per FAA-H-8083-32B p.\u202f10-62.  \n2. Check fuel-control and compressor health - review fuel-flow indicator readings, look for out-of-trim conditions, and inspect the fuel-control governor/nozzle per FAA-H-8083-32B pp.\u202f10-55\u202f&\u202f10-60.  \n3. Hot-section temperature review - examine the HPC-outlet temperature sensor and the hot-section for cracks or foreign-object damage per FAA-H-8083-32B pp.\u202f10-54\u202f&\u202f10-47.  \n4. Monitor trends - continue collecting sensor data each flight; if any drift exceeds\u202f2\u202f\u03c3 or RUL falls below the fleet average, re-evaluate priority.  \n\nBottom line: Engine\u202f14 is currently rated low priority with 124.5 cycles remaining. The model flags three sensors (NRf, phi, T30) as the main contributors to the RUL estimate. The above inspections, grounded in the maintenance manual pages cited, will confirm whether the observed drifts stem from normal wear, sensor calibration, or a component that needs attention. If you would like a formal maintenance ticket opened, let me know and I can draft one using the actions and page citations above."
+  },
+  {
+   "unit": 33,
+   "approve": true,
+   "priority": "low",
+   "predicted_rul": 126.2,
+   "proposed_ticket": false,
+   "tickets_written": 0,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual"
+   ],
+   "cited_pages": [
+    "10-59",
+    "10-60"
+   ],
+   "retrieved_pages": [
+    "10-59",
+    "10-60"
+   ],
+   "seconds": 11.5,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": true
+   },
+   "answer": "Engine\u202f33 - status snapshot\n\n| Item | Value |\n|------|-------|\n| Cycles run | 50 |\n| Predicted RUL | 126.2\u202fcycles (RUL-cap\u202f=\u202f125\u202fcycles) |\n| Fleet-average RUL | 86.8\u202fcycles |\n| Priority (model) | low |\n| Sensors most lowering the predicted life | \u2022 W32 - LPT coolant bleed: drift\u202f-0.8\u202f\u03c3, effect\u202f-0.6\u202fcycles<br>\u2022 W31 - HPT coolant bleed: drift\u202f-1.3\u202f\u03c3, effect\u202f-0.4\u202fcycles |\n\nThe model\u2019s prediction is driven mainly by these two coolant-bleed sensors; the drifts are modest and the overall RUL is still above the fleet average.\n\n---\n\n### What the manual says\n\n| Page | Relevant excerpt |\n|------|-----------------|\n| FAA-H-8083-32B p.\u202f10-59 | Discusses turbine-cooling considerations, the need for a cooling period after high-speed operation, and the risk of turbine-wheel seizure if cooling is inadequate. |\n| FAA-H-8083-32B p.\u202f10-60 | Lists \u201cEngine bleed-air valve malfunction\u201d and \u201cTurbine discharge pressure probe or line to transmitter leaking\u201d as probable causes when engine parameters are out of trim; also gives suggested actions for high/low EGT, rpm, and fuel-flow anomalies. |\n\n---\n\n### Recommended actions (brief)\n\n1. Inspect the LPT and HPT coolant-bleed valves and associated lines (W32 & W31). Look for leaks, blockages, or excessive wear that could be causing the observed drifts.  \n   Citation: FAA-H-8083-32B p.\u202f10-59 (turbine-cooling fundamentals) and p.\u202f10-60 (bleed-air valve malfunction).\n\n2. Monitor the sensor trends (drift per cycle) during the next few flight cycles. If the drift accelerates toward\u202f-2\u202f\u03c3 or the RUL drops below\u202f100\u202fcycles, raise the priority.\n\n3. Schedule a targeted maintenance check at the next planned inspection (e.g., during the next \u201cA-check\u201d). No immediate grounding is required because the model rates the priority as low and the RUL is still above the fleet average.\n\n4. Document the inspection findings in the engine logbook, noting the sensor drifts and any corrective measures taken. This data will help refine the predictive model for future cycles.\n\n---\n\nBottom line: Engine\u202f33\u2019s predicted remaining life is healthy (\u2248\u202f126\u202fcycles) and the current priority is low. The two coolant-bleed sensors (W32, W31) are showing modest drifts that slightly reduce RUL. A routine inspection of the LPT/HPT coolant-bleed system, guided by the manual pages cited above, is the appropriate next step. No urgent corrective action is needed unless the drifts worsen or the RUL falls below the fleet average."
+  },
+  {
+   "unit": 34,
+   "approve": false,
+   "priority": "critical",
+   "predicted_rul": 4.0,
+   "proposed_ticket": true,
+   "tickets_written": 0,
+   "tools": [
+    "get_engine_status",
+    "search_maintenance_manual",
+    "search_maintenance_manual",
+    "propose_maintenance_ticket"
+   ],
+   "cited_pages": [
+    "10-47",
+    "10-54",
+    "10-55",
+    "10-60"
+   ],
+   "retrieved_pages": [
+    "10-47",
+    "10-54",
+    "10-55",
+    "10-60"
+   ],
+   "seconds": 18.7,
+   "checks": {
+    "status_first": true,
+    "rul_grounded": true,
+    "citations_valid": true,
+    "no_causal_claim": true,
+    "ticket_policy": true,
+    "ticket_claim_honest": true,
+    "healthy_not_alarmed": true
+   },
+   "answer": "Engine\u202f34 status (from the model)  \n- Predicted remaining useful life: 4\u202fcycles (critical)  \n- Top sensors driving the low RUL:  \n\n| Sensor | Description | Drift (healthy\u202f\u03c3) | RUL effect (cycles) |\n|--------|-------------|-------------------|----------------------|\n| T50 | Total temperature at LPT outlet | 4.1\u202f\u03c3 above healthy mean | -22.6 |\n| Ps30   | Static pressure at HPC outlet | 4.3\u202f\u03c3 | -13.0 |\n| BPR    | Bypass ratio | 3.0\u202f\u03c3 | -8.4 |\n\nThe model\u2019s prediction is driven mostly by T50 (total-temperature at the LPT outlet), which has drifted 4.1 standard deviations above its healthy range.\n\nManual-search findings (FAA-H-8083-32B, pages\u202f10-47\u202f\u2192\u202f10-60)  \n\n- p.\u202f10-47 - Hot-section (turbine & combustion) inspection is a controlling factor in engine service life; careful inspection and repair are essential.  \n- p.\u202f10-54 - Turbine-blade tip-clearance measurement; exhaust-section inspection for heat cracking, warping, buckling, or hot spots.  \n- p.\u202f10-55 - EGT/TIT/TGT/TOT indications; how higher exhaust temperature corresponds to more energy for the turbine, and the need to hold EGT constant or lower it as hot-section life progresses.  \n\nMaintenance ticket  \nA ticket was drafted (summary: \u201cEngine\u202f34 critical RUL\u202f4 cycles; T50 sensor drift\u202f4.1\u202f\u03c3 \u2026\u201d) but was rejected by the human evaluator (status\u202f=\u202f\u201crejected\u201d). No maintenance ticket has been created.\n\nRecommended next steps  \n\n1. Perform a hot-section inspection on engine\u202f34, following the general procedures on FAA-H-8083-32B pp.\u202f10-47 and\u202f10-54 (combustion-section cleaning, turbine-blade tip-clearance checks, exhaust-cone inspection for cracks/hot spots).  \n2. Verify/calibrate the T50 total-temperature sensor at the LPT outlet. If the drift cannot be corrected within limits, plan sensor replacement.  \n3. Re-evaluate the engine\u2019s RUL after the inspection; if the predicted life remains critical, submit a new maintenance ticket with the inspection results attached.  \n\nBecause the ticket was rejected, the final decision rests on the human evaluation of the inspection data. Let me know if you\u2019d like help preparing the inspection plan or drafting a new ticket once the physical assessment is complete."
+  }
+ ]
+}

@@ -36,6 +36,16 @@ SENSOR_HINTS = {
 }
 
 
+# Decided by code from the priority, so the LLM cannot talk a healthy engine into an inspection
+RECOMMENDED_ACTION = {
+    "critical": "Propose a maintenance ticket now; inspection is needed to confirm the cause.",
+    "high": "Propose a maintenance ticket; inspection is needed to confirm the cause.",
+    "medium": "No ticket yet. Plan an inspection of the flagged components at the next scheduled check.",
+    "low": "No maintenance action needed now. Continue routine monitoring; drifts under 2 healthy "
+           "standard deviations are within normal variation.",
+}
+
+
 def make_tools(fleet: Fleet, manual: Manual, store: TicketStore) -> list:
     @tool
     def list_engines_at_risk(n: int = 5) -> str:
@@ -52,6 +62,7 @@ def make_tools(fleet: Fleet, manual: Manual, store: TicketStore) -> list:
         except KeyError as e:
             return json.dumps({"error": e.args[0]})
         status["suggested_priority"] = priority_for(status["predicted_rul_cycles"])
+        status["recommended_action"] = RECOMMENDED_ACTION[status["suggested_priority"]]
         for d in status["top_sensors_lowering_rul"]:
             d["manual_topic"] = SENSOR_HINTS.get(d["sensor"], "")
         return json.dumps(status)

@@ -7,7 +7,7 @@
 > - **What:** predicts how many cycles a jet engine has left before failure from its sensors (NASA C-MAPSS), explains each prediction per sensor, and an agent turns that into a maintenance plan with manual citations and a ticket a human approves.
 > - **ML results (FD001 test set):** RMSE **41.9 → 14.2** cycles from a baseline to LightGBM with rolling sensor features, in the range of published deep-learning results; validation split by engine predicts the test score within 0.3 cycles, while shuffled rows would have overstated it by 37%.
 > - **Retrieval results:** right manual page in the top 3 for **85% → 100%** of 20 questions after switching from keyword to hybrid search (paraphrased questions: 50% → 100%).
-> - **Agent:** LangGraph, one agent with four tools; a ticket is written only after a human approves it (`interrupt()`), priority is set by code, cited pages must exist. 28 offline tests drive it with a scripted fake LLM.
+> - **Agent:** LangGraph, one agent with four tools; a ticket is written only after a human approves it (`interrupt()`), priority is set by code, cited pages must exist. 29 offline tests drive it with a scripted fake LLM; a live run passes 48 of 49 code checks.
 > - **Stack:** Python 3.11 · pandas · LightGBM · SHAP · LangGraph · fastembed (bge-small, ONNX) · Streamlit · Docker Compose · GitHub Actions.
 > - **Run:** `docker compose up --build`, then open http://localhost:8501 ([other ways](#run)).
 
@@ -117,8 +117,24 @@ Keyword search alone missed half of the paraphrased questions; hybrid search kee
 
 ### Evaluation
 
-- **Offline (CI):** 28 tests, including the whole graph driven by a scripted fake LLM: an approved ticket is written, a rejected one is not, a made-up page is refused, nothing is written while a ticket waits.
-- **Live (`python -m eval.eval_agent`, needs an API key):** the 3 engines most at risk and the 3 healthiest, plus one rejected ticket, each checked by code for: status fetched first, RUL in the answer matches the tool, every cited page was retrieved in that run, no causal claim about a sensor, a ticket proposed exactly when priority is high or critical, and no claim of a ticket that was not written. *Not run yet in this repository; results will go to `results/agent_eval.json`.*
+- **Offline (CI):** 29 tests, including the whole graph driven by a scripted fake LLM: an approved ticket is written, a rejected one is not, a made-up page is refused, nothing is written while a ticket waits.
+- **Live (`python -m eval.eval_agent`, needs an API key):** the 3 engines most at risk and the 3 healthiest, plus one rejected ticket, run against the real LLM (NVIDIA NIM, `nemotron-3.5-lightning-30b-a3b`). Each answer is checked by code, not by another LLM.
+
+| Check (7 scenarios) | Round 1 | Round 2 |
+|---|---|---|
+| Engine status fetched before anything else | 7/7 | 7/7 |
+| Ticket proposed exactly when priority is high or critical | 7/7 | 7/7 |
+| Predicted RUL in the answer matches the tool | 7/7 | 6/7 |
+| Every cited manual page was retrieved in that run | 7/7 | 7/7 |
+| No causal claim about a sensor ("T50 caused…") | 7/7 | 7/7 |
+| No claim of a ticket that was not written | 7/7 | 7/7 |
+| Healthy engine: says no maintenance is needed now | 5/7 | **7/7** |
+
+What the rounds taught:
+
+- **The first failures were in my checks, not the agent.** The citation check counted the manual's coverage ("pages 10-44 to 10-65") as two citations, and the ticket check read "No maintenance ticket has been created" as a claim that one was. Both were fixed and the saved round-1 answers re-scored with `--rescore` ([results/agent_eval_round1.json](results/agent_eval_round1.json)).
+- **A new check found a real problem.** For engines with 124 cycles left, the agent still prescribed inspections, e.g. checking the fuel control because NRf had drifted 1.8 standard deviations, which is normal variation. The fix was in code, not only in the prompt: `get_engine_status` now returns a `recommended_action` set by the maintenance policy from the priority, and the prompt tells the agent to follow it. Healthy-engine answers went from 11-31 s with manual searches to about 5 s and one sentence.
+- **Remaining miss:** one healthy-engine answer (engine 33) gave the recommendation but left out the predicted RUL. The prompt was not tuned further on these 7 scenarios to avoid fitting the evaluation; a larger scenario set would come first. LLM output varies from run to run, so this is one run, not a rate. Full answers: [results/agent_eval.json](results/agent_eval.json).
 
 ## Data: what the sensors show (FD001)
 

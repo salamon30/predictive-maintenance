@@ -13,7 +13,7 @@ from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from pdm.agent.graph import build_graph, run
-from pdm.agent.tools import make_tools
+from pdm.agent.tools import RECOMMENDED_ACTION, make_tools
 from pdm.fleet import Fleet
 from pdm.manual import Manual
 from pdm.tickets import TicketStore, priority_for
@@ -104,6 +104,7 @@ def test_status_tool_reports_model_numbers_and_hints(setup):
     assert status["top_sensors_lowering_rul"][0]["sensor"] == "T50"
     assert "exhaust gas temperature" in status["top_sensors_lowering_rul"][0]["manual_topic"]
     assert "caveat" in status
+    assert status["recommended_action"] == RECOMMENDED_ACTION[status["suggested_priority"]]
     assert json.loads(tools["get_engine_status"].invoke({"unit": 999}))["error"].startswith("Unknown engine")
 
 
@@ -124,6 +125,11 @@ def test_at_risk_is_sorted_by_predicted_rul(setup):
 @pytest.mark.parametrize("rul,prio", [(5, "critical"), (15, "critical"), (30, "high"), (60, "medium"), (120, "low")])
 def test_priority_rule(rul, prio):
     assert priority_for(rul) == prio
+
+
+def test_healthy_engines_get_no_maintenance_action():
+    assert RECOMMENDED_ACTION["low"].startswith("No maintenance action needed")
+    assert "ticket" in RECOMMENDED_ACTION["critical"] and "ticket" in RECOMMENDED_ACTION["high"]
 
 
 def test_manual_search_finds_the_right_page():
