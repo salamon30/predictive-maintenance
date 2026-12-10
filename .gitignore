@@ -7,3 +7,4 @@ __pycache__/
 .env
 # Downloaded with scripts/download_data.sh, not committed
 data/raw/
+tickets.json
